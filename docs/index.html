@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair your Callisto</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root{--bg:#0b1020;--card:#141b31;--ink:#e8ecf8;--mute:#a9b2cc;--a:#7fb4ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:620px;margin:0 auto;padding:32px 20px 60px}
+  h1{font-size:28px;margin:0 0 6px}
+  .sub{color:var(--mute);margin:0 0 24px}
+  section{background:var(--card);border-radius:16px;padding:20px 22px;margin:0 0 16px}
+  h2{font-size:19px;margin:0 0 10px}
+  ol,ul{margin:0;padding-left:22px}
+  li{margin:6px 0}
+  .go{text-align:center;padding:26px 22px}
+  esp-web-install-button button,.btn{background:var(--a);color:#06101f;border:0;border-radius:12px;padding:14px 26px;font:600 18px system-ui,sans-serif;cursor:pointer}
+  .note{color:var(--mute);font-size:15px}
+  .ver{color:var(--mute);font-size:14px;margin-top:12px}
+  [slot=unsupported],[slot=not-allowed]{color:#ffb4a8}
+</style>
+</head>
+<body>
+<main>
+  <h1>Repair your Callisto</h1>
+  <p class="sub">If your bot won't start properly or an update went wrong, this puts its program back. Your Wi-Fi, settings and name stay as they are.</p>
+
+  <section>
+    <h2>You need</h2>
+    <ul>
+      <li>A computer (Windows, Mac, Linux or a Chromebook) with <b>Chrome</b> or <b>Edge</b>.</li>
+      <li>A USB-C cable that carries data. Some cables only charge: if nothing shows up in step 3, try another one.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Steps</h2>
+    <ol>
+      <li>Plug your bot into the computer.</li>
+      <li>Press <b>Repair my bot</b> below.</li>
+      <li>In the list that opens, pick the one called <b>USB JTAG/serial debug unit</b> (or <b>USB Serial Device</b>), then <b>Connect</b>.</li>
+      <li>Press <b>Install</b>. It takes about a minute. Keep the cable in until it says it's done.</li>
+      <li>Your bot restarts with its start-up tune.</li>
+    </ol>
+  </section>
+
+  <section class="go">
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Repair my bot</button>
+      <span slot="unsupported">This browser can't do it. Please open this page in Chrome or Edge on a computer.</span>
+      <span slot="not-allowed">This page needs to be opened from its https:// address.</span>
+    </esp-web-install-button>
+    <p class="ver" id="ver"></p>
+  </section>
+
+  <section>
+    <h2>Still not working?</h2>
+    <p class="note">Unplug the bot, wait 10 seconds and try once more with a different cable or USB port. If it still won't start, message us with the 4-letter code shown under the name when your bot starts (for example 7F3A).</p>
+  </section>
+</main>
+<script>
+  fetch("manifest.json").then(function (r) { return r.json(); }).then(function (m) { document.getElementById("ver").textContent = "Version " + m.version; }).catch(function () {});
+</script>
+</body>
+</html>
